@@ -11,31 +11,21 @@
 // 'hi mom!'
 // 'h mm!'
 
-// declare a variable, an array containing strings of individual vowels
-//  ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']
-//  split the string into an array
-// declare a variable, empty array
-// loop through the array
-  // comparing the current letter of the array with our array of vowels. if the current letter is NOT a vowel, push it to new array
-// end loop
-// join the new array into a string
-// return that string
+// split the string in newArr
+// filter newArr elements for those which are not included in a string containing all vowels 'aeiouAEIOU'
+// join the newArr back into a string
+// return the string
+
 
 function vowelRemover(str) {
-  const vowels = ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']
 
-  let splitStr = str.split('')
-  // console.log(splitStr)
+  let arr = str.split('')
+  let vowelsStr = 'aeiouAEIOU'
 
-  let newArr = []
+  let filteredArr = arr.filter( char => !vowelsStr.includes(char) )
 
-  for (let i = 0; i < splitStr.length; i++) {
-    if (!vowels.includes(splitStr[i])) {
-      newArr.push(splitStr[i])
-    }
-  }
+  return filteredArr.join('')
 
-  return newArr.join('')
 }
 
 console.log(vowelRemover('hello'))
